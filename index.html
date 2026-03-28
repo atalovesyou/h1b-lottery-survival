@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H-1B Lottery Survival Kit | What's Next After March 31</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a365d 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .countdown {
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .status-selector {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .status-question {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .status-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .status-btn {
+            padding: 15px 30px;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .status-btn:hover {
+            border-color: #3b82f6;
+            background: rgba(59,130,246,0.1);
+        }
+
+        .status-btn.selected {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-color: transparent;
+        }
+
+        .status-btn.waiting {
+            border-color: #f59e0b;
+        }
+
+        .status-btn.waiting:hover, .status-btn.waiting.selected {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+        }
+
+        .status-btn.selected-good {
+            border-color: #10b981;
+        }
+
+        .status-btn.selected-good:hover, .status-btn.selected-good.selected {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .status-btn.not-selected {
+            border-color: #ef4444;
+        }
+
+        .status-btn.not-selected:hover, .status-btn.not-selected.selected {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .result-panel {
+            display: none;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .result-panel.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .result-emoji {
+            font-size: 2.5rem;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .result-subtitle {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+
+        .option-card:hover {
+            border-color: #3b82f6;
+            transform: translateX(5px);
+        }
+
+        .option-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .option-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .option-icon.green { background: rgba(16,185,129,0.2); }
+        .option-icon.blue { background: rgba(59,130,246,0.2); }
+        .option-icon.purple { background: rgba(139,92,246,0.2); }
+        .option-icon.orange { background: rgba(245,158,11,0.2); }
+        .option-icon.red { background: rgba(239,68,68,0.2); }
+
+        .option-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .option-time {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .option-desc {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .option-best-for {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .option-best-for strong {
+            color: #10b981;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+            border: 1px solid rgba(59,130,246,0.3);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-subtitle {
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59,130,246,0.3);
+        }
+
+        .timeline {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(245,158,11,0.1);
+            border: 1px solid rgba(245,158,11,0.3);
+            border-radius: 12px;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            color: #f59e0b;
+            margin-bottom: 15px;
+        }
+
+        .timeline-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .timeline-date {
+            min-width: 100px;
+            font-weight: 600;
+            color: #f59e0b;
+        }
+
+        .timeline-event {
+            color: #e2e8f0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f59e0b;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .status-buttons { flex-direction: column; }
+            .stats-bar { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="countdown" id="countdown">⏰ Results in 3 days (March 31, 2026)</div>
+            <h1>🎰 H-1B Lottery Survival Kit</h1>
+            <p class="subtitle">What to do before, during, and after March 31. Your comprehensive guide to every scenario.</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value">~35%</div>
+                <div class="stat-label">Selection Rate</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">780K+</div>
+                <div class="stat-label">FY2027 Registrations</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">85K</div>
+                <div class="stat-label">Cap + Masters</div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-title">📅 Key Dates</div>
+            <div class="timeline-items">
+                <div class="timeline-item">
+                    <span class="timeline-date">Mar 31</span>
+                    <span class="timeline-event">Selection results announced</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">Apr 1 - Jun 30</span>
+                    <span class="timeline-event">Petition filing window (if selected)</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">Oct 1, 2026</span>
+                    <span class="timeline-event">H-1B start date (FY2027)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-selector">
+            <p class="status-question">What's your H-1B lottery situation?</p>
+            <div class="status-buttons">
+                <button class="status-btn waiting" onclick="showResult('waiting')">
+                    ⏳ Still Waiting
+                </button>
+                <button class="status-btn selected-good" onclick="showResult('selected')">
+                    ✅ Selected!
+                </button>
+                <button class="status-btn not-selected" onclick="showResult('not-selected')">
+                    ❌ Not Selected
+                </button>
+            </div>
+        </div>
+
+        <!-- Waiting Panel -->
+        <div class="result-panel" id="panel-waiting">
+            <div class="result-header">
+                <span class="result-emoji">⏳</span>
+                <div>
+                    <div class="result-title">The Waiting Game</div>
+                    <div class="result-subtitle">Here's how to prepare for both outcomes</div>
+                </div>
+            </div>
+            
+            <div class="options-grid">
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon green">📋</div>
+                        <div>
+                            <div class="option-name">Prepare Your Documents NOW</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        If selected, you'll have April 1 - June 30 to file. Gather: passport, I-94, degrees, transcripts, job offer letter, LCA approval. Don't wait for results.
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon blue">🔍</div>
+                        <div>
+                            <div class="option-name">Research Alternatives</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        If not selected, you'll want to move fast. Start researching O-1A, EB-1A/NIW, and L-1 options now so you're not scrambling.
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon orange">💼</div>
+                        <div>
+                            <div class="option-name">Talk to Your Employer</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        Ask about their backup plans. Will they sponsor O-1A? Support a transfer to another country? Knowing this reduces anxiety.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selected Panel -->
+        <div class="result-panel" id="panel-selected">
+            <div class="result-header">
+                <span class="result-emoji">🎉</span>
+                <div>
+                    <div class="result-title">Congratulations!</div>
+                    <div class="result-subtitle">Here's your action plan for the next 90 days</div>
+                </div>
+            </div>
+            
+            <div class="options-grid">
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon green">📝</div>
+                        <div>
+                            <div class="option-name">File Your Petition</div>
+                            <div class="option-time">Deadline: June 30, 2026</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        Your employer must file the full H-1B petition by June 30. Premium processing ($2,805) gets a decision in 15 business days. Regular processing: 3-6 months.
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon blue">📋</div>
+                        <div>
+                            <div class="option-name">Gather Documents</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        You'll need: passport copies, degree certificates, transcripts, credential evaluations (if foreign degree), resume, job description, offer letter, and proof of specialty occupation.
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon purple">✈️</div>
+                        <div>
+                            <div class="option-name">Plan Your Status Change</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        If you're in the US on OPT/F-1, you can change status. If abroad, you'll need visa stamping at a US consulate before entry. H-1B status starts Oct 1, 2026.
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon orange">⚠️</div>
+                        <div>
+                            <div class="option-name">Start Green Card Process</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        H-1B is temporary (3+3 years). If you're from India/China, start PERM/I-140 ASAP — backlogs can exceed 10+ years.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Not Selected Panel -->
+        <div class="result-panel" id="panel-not-selected">
+            <div class="result-header">
+                <span class="result-emoji">💪</span>
+                <div>
+                    <div class="result-title">You Have Options</div>
+                    <div class="result-subtitle">The lottery isn't the only path. Here are proven alternatives.</div>
+                </div>
+            </div>
+            
+            <div class="options-grid">
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon green">⭐</div>
+                        <div>
+                            <div class="option-name">O-1A Visa</div>
+                            <div class="option-time">No lottery • No cap • Premium available</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        For individuals with "extraordinary ability" in their field. Requires evidence of recognition (awards, publications, patents, high salary, etc.). Many tech workers qualify.
+                    </div>
+                    <div class="option-best-for">
+                        <strong>Best for:</strong> Engineers, researchers, founders, anyone with measurable achievements
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon blue">🎯</div>
+                        <div>
+                            <div class="option-name">EB-1A / EB-2 NIW</div>
+                            <div class="option-time">Direct green card • Self-petition available</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        Skip H-1B entirely and go straight for permanent residence. EB-2 NIW lets you self-petition without employer sponsorship. EB-1A has no backlog (except India/China).
+                    </div>
+                    <div class="option-best-for">
+                        <strong>Best for:</strong> PhDs, researchers, founders, those who can prove national interest
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon purple">🏢</div>
+                        <div>
+                            <div class="option-name">L-1 Transfer</div>
+                            <div class="option-time">No lottery • Requires 1 year abroad</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        If your company has offices abroad, work there for 1 year then transfer back to the US on L-1A (manager) or L-1B (specialized knowledge).
+                    </div>
+                    <div class="option-best-for">
+                        <strong>Best for:</strong> Employees at multinational companies
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon orange">📚</div>
+                        <div>
+                            <div class="option-name">STEM OPT Extension</div>
+                            <div class="option-time">24 months • If on OPT now</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        If you're on OPT with a STEM degree, apply for the 24-month extension. This gives you up to 3 more lottery attempts while working legally.
+                    </div>
+                    <div class="option-best-for">
+                        <strong>Best for:</strong> Recent STEM graduates on OPT
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-icon red">🔄</div>
+                        <div>
+                            <div class="option-name">Try Again Next Year</div>
+                            <div class="option-time">Lottery opens March 2027</div>
+                        </div>
+                    </div>
+                    <div class="option-desc">
+                        You can re-enter the lottery each year. Some people get selected on their 2nd or 3rd try. Combine with STEM OPT to maintain work authorization.
+                    </div>
+                    <div class="option-best-for">
+                        <strong>Best for:</strong> Those with multiple years of OPT remaining
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <div class="cta-title">🎯 Not Sure Which Path Fits?</div>
+                <div class="cta-subtitle">Get a free eligibility assessment from our immigration specialists</div>
+                <a href="https://opensphere.ai" class="cta-btn" target="_blank">Check Your Options →</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built by <a href="https://opensphere.ai" target="_blank">OpenSphere.ai</a> — Immigration made simple</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">This is general information, not legal advice. Consult an immigration attorney for your specific situation.</p>
+        </footer>
+    </div>
+
+    <script>
+        function showResult(type) {
+            // Hide all panels
+            document.querySelectorAll('.result-panel').forEach(p => p.classList.remove('show'));
+            
+            // Remove selected from all buttons
+            document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('selected'));
+            
+            // Show selected panel
+            document.getElementById(`panel-${type}`).classList.add('show');
+            
+            // Mark button as selected
+            event.target.classList.add('selected');
+        }
+
+        // Update countdown
+        function updateCountdown() {
+            const target = new Date('2026-03-31T12:00:00-04:00');
+            const now = new Date();
+            const diff = target - now;
+            
+            if (diff <= 0) {
+                document.getElementById('countdown').textContent = '🚨 Results are OUT! Check your USCIS account';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            
+            if (days > 0) {
+                document.getElementById('countdown').textContent = `⏰ Results in ${days} day${days > 1 ? 's' : ''} and ${hours} hours (March 31, 2026)`;
+            } else {
+                document.getElementById('countdown').textContent = `⏰ Results in ${hours} hours!`;
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+    </script>
+</body>
+</html>
